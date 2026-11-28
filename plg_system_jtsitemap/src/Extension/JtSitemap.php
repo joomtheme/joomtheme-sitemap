@@ -12,13 +12,14 @@ namespace JoomTheme\Plugin\System\JtSitemap\Extension;
 use Joomla\CMS\Access\Access;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Date\Date;
+use Joomla\CMS\Event\Application\AfterInitialiseEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Content\Site\Helper\RouteHelper as ContentRouteHelper;
 use Joomla\Database\DatabaseInterface;
-use Joomla\Event\Event;
+use Joomla\Event\Priority;
 use Joomla\Event\SubscriberInterface;
 use Joomla\Registry\Registry;
 
@@ -43,13 +44,14 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            'onAfterRoute' => 'onAfterRoute',
+            // Allow system plugins to register their routing rules before building URLs.
+            'onAfterInitialise' => ['onAfterInitialise', Priority::MIN],
         ];
     }
 
-    public function onAfterRoute(Event $event): void
+    public function onAfterInitialise(AfterInitialiseEvent $event): void
     {
-        $app = $this->getApplication();
+        $app = $event->getApplication();
 
         if (!$app->isClient('site')) {
             return;
@@ -86,11 +88,13 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
             $app->setHeader('Content-Type', 'application/xml; charset=utf-8', true);
             $app->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate', true);
             $app->setHeader('X-JT-Sitemap-Urls', (string) count($urls), true);
+            $app->sendHeaders();
             echo $xml;
             $app->close();
         } catch (\Throwable $e) {
             $app->setHeader('Content-Type', 'application/xml; charset=utf-8', true);
             $app->setHeader('Status', '500 Internal Server Error', true);
+            $app->sendHeaders();
             echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
             echo "<!-- JT Sitemap fatal error: " . $this->xml($e->getMessage()) . " -->\n";
             echo "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" />\n";
@@ -526,8 +530,12 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
 
     private function getRequestPath(): string
     {
-        $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
-        $path = rawurldecode($path);
+        $path = rawurldecode(Uri::getInstance()->getPath());
+        $base = rawurldecode(Uri::root(true));
+
+        if ($base !== '' && str_starts_with($path, $base . '/')) {
+            $path = substr($path, strlen($base));
+        }
 
         return trim($path, '/');
     }

@@ -287,9 +287,12 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         $this->applyLanguageFilter($query, 'c.' . $db->quoteName('language'), $params);
 
         $db->setQuery($query);
+
+        // Load the rows first: getContentMenuPathMap() sets its own query on the same database driver.
+        $articles = $db->loadObjectList() ?: [];
         $articleMenuMap = $this->getContentMenuPathMap('article');
 
-        foreach ($db->loadObjectList() ?: [] as $article) {
+        foreach ($articles as $article) {
             $route = $articleMenuMap[(int) $article->id] ?? $this->contentArticlePath($article);
             $lastmod = $this->usableDate($article->modified) ?: $this->usableDate($article->created);
 
@@ -332,9 +335,12 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         $this->applyLanguageFilter($query, $db->quoteName('language'), $params);
 
         $db->setQuery($query);
+
+        // Load the rows first: getContentMenuPathMap() sets its own query on the same database driver.
+        $categories = $db->loadObjectList() ?: [];
         $categoryMenuMap = $this->getContentMenuPathMap('category');
 
-        foreach ($db->loadObjectList() ?: [] as $category) {
+        foreach ($categories as $category) {
             $route = $categoryMenuMap[(int) $category->id] ?? $this->contentCategoryPath($category);
             $lastmod = $this->usableDate($category->modified_time) ?: $this->usableDate($category->created_time);
 

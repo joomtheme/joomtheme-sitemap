@@ -272,7 +272,6 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
                 'c.' . $db->quoteName('language'),
                 'c.' . $db->quoteName('modified'),
                 'c.' . $db->quoteName('created'),
-                'cat.' . $db->quoteName('path') . ' AS ' . $db->quoteName('category_path'),
             ])
             ->from($db->quoteName('#__content', 'c'))
             ->join('INNER', $db->quoteName('#__categories', 'cat') . ' ON cat.id = c.catid')
@@ -287,13 +286,10 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         $this->applyLanguageFilter($query, 'c.' . $db->quoteName('language'), $params);
 
         $db->setQuery($query);
-
-        // Load the rows first: getContentMenuPathMap() sets its own query on the same database driver.
         $articles = $db->loadObjectList() ?: [];
-        $articleMenuMap = $this->getContentMenuPathMap('article');
 
         foreach ($articles as $article) {
-            $route = $articleMenuMap[(int) $article->id] ?? $this->contentArticlePath($article);
+            $route = $this->contentArticleUrl($article);
             $lastmod = $this->usableDate($article->modified) ?: $this->usableDate($article->created);
 
             $this->addUrl(
@@ -319,8 +315,6 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         $query = $db->getQuery(true)
             ->select([
                 $db->quoteName('id'),
-                $db->quoteName('alias'),
-                $db->quoteName('path'),
                 $db->quoteName('language'),
                 $db->quoteName('modified_time'),
                 $db->quoteName('created_time'),
@@ -335,13 +329,10 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         $this->applyLanguageFilter($query, $db->quoteName('language'), $params);
 
         $db->setQuery($query);
-
-        // Load the rows first: getContentMenuPathMap() sets its own query on the same database driver.
         $categories = $db->loadObjectList() ?: [];
-        $categoryMenuMap = $this->getContentMenuPathMap('category');
 
         foreach ($categories as $category) {
-            $route = $categoryMenuMap[(int) $category->id] ?? $this->contentCategoryPath($category);
+            $route = $this->contentCategoryUrl($category);
             $lastmod = $this->usableDate($category->modified_time) ?: $this->usableDate($category->created_time);
 
             $this->addUrl(
@@ -575,30 +566,46 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         return rtrim(Uri::root(), '/') . '/' . ltrim($route, '/');
     }
 
-    private function contentArticlePath(object $article): string
+    private function contentArticleUrl(object $article): string
     {
-        $slug = (int) $article->id . ($article->alias ? '-' . trim((string) $article->alias, '-') : '');
-        $categoryPath = trim((string) ($article->category_path ?? ''), '/');
-
-        if ((int) ($article->catid ?? 0) > 0 && $categoryPath !== '' && $categoryPath !== 'root') {
-            return $categoryPath . '/' . $slug;
+        if ((int) ($article->catid ?? 0) <= 0) {
+            return '';
         }
 
-        // Do not emit raw com_content fallback URLs in a public sitemap.
-        // If Joomla cannot resolve a friendly frontend path, the URL is skipped.
-        return '';
+        $slug = (int) $article->id . ':' . trim((string) ($article->alias ?? ''));
+
+        return $this->siteRoute(ContentRouteHelper::getArticleRoute($slug, (int) $article->catid, (string) ($article->language ?? '*')));
     }
 
-    private function contentCategoryPath(object $category): string
+    private function contentCategoryUrl(object $category): string
     {
-        $path = trim((string) ($category->path ?? ''), '/');
+        return $this->siteRoute(ContentRouteHelper::getCategoryRoute((int) $category->id, (string) ($category->language ?? '*')));
+    }
 
-        if ($path !== '' && $path !== 'root') {
-            return $path;
+    /**
+     * Build the frontend URL with Joomla's own site router, so the sitemap holds the URL the site itself uses:
+     * menu item paths and aliases, the "Remove IDs from URLs" setting, the home page and language prefixes.
+     */
+    private function siteRoute(string $link): string
+    {
+        try {
+            $url = Route::link('site', $link, false, Route::TLS_IGNORE, true);
+        } catch (\Throwable $e) {
+            $this->diagnostics[] = 'route: ' . $e->getMessage();
+
+            return '';
         }
 
-        // Do not emit raw com_content category fallback URLs in a public sitemap.
-        return '';
+        // Do not emit raw com_content fallback URLs in a public sitemap. When Joomla cannot attach the item
+        // to a menu item it returns /component/... or leaves the view in the query string; such URLs are skipped.
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        $query = (string) parse_url($url, PHP_URL_QUERY);
+
+        if (str_contains($path, '/component/') || preg_match('#(^|&)(option|view)=#', $query) === 1) {
+            return '';
+        }
+
+        return $url;
     }
 
     private function contentTagPath(object $tag): string
@@ -606,56 +613,6 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         $slug = (int) $tag->id . ($tag->alias ? '-' . trim((string) $tag->alias, '-') : '');
 
         return 'tag/' . $slug;
-    }
-
-    /**
-     * @return array<int,string>
-     */
-    private function getContentMenuPathMap(string $view): array
-    {
-        $db = $this->db();
-        $query = $db->getQuery(true)
-            ->select([
-                $db->quoteName('id'),
-                $db->quoteName('link'),
-                $db->quoteName('path'),
-            ])
-            ->from($db->quoteName('#__menu'))
-            ->where($db->quoteName('published') . ' = 1')
-            ->where($db->quoteName('client_id') . ' = 0')
-            ->where($db->quoteName('type') . ' = ' . $db->quote('component'))
-            ->where($db->quoteName('link') . ' LIKE ' . $db->quote('index.php?option=com_content&view=' . $view . '%'))
-            ->order($db->quoteName('lft') . ' ASC');
-        $db->setQuery($query);
-
-        $map = [];
-
-        foreach ($db->loadObjectList() ?: [] as $item) {
-            $id = $this->queryIdFromLink((string) $item->link);
-            $path = trim((string) $item->path, '/');
-
-            if ($id > 0 && $path !== '') {
-                $map[$id] = $path;
-            }
-        }
-
-        return $map;
-    }
-
-    private function queryIdFromLink(string $link): int
-    {
-        $query = parse_url($link, PHP_URL_QUERY) ?: '';
-        parse_str($query, $parts);
-
-        if (isset($parts['id'])) {
-            if (is_array($parts['id'])) {
-                return (int) reset($parts['id']);
-            }
-
-            return (int) $parts['id'];
-        }
-
-        return 0;
     }
 
     private function frontendIndexUrl(string $route): string

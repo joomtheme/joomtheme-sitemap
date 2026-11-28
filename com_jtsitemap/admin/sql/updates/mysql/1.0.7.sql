@@ -1,0 +1,1 @@
+-- JT Sitemap 1.0.7: update server and changelog metadata.

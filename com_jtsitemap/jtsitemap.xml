@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>JT Sitemap</name>
+    <author>JoomTheme</author>
+    <authorEmail>support@joomtheme.com</authorEmail>
+    <authorUrl>https://joomtheme.com</authorUrl>
+    <creationDate>2026-06-01</creationDate>
+    <version>1.0.12</version>
+    <description>COM_JTSITEMAP_XML_DESCRIPTION</description>
+    <copyright>(C) 2026 JoomTheme. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <changelogurl>https://raw.githubusercontent.com/joomtheme/joomtheme-sitemap/main/updates/changelog.xml</changelogurl>
+    <namespace path="src">JoomTheme\Component\JtSitemap</namespace>
+    <scriptfile>script.php</scriptfile>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install/mysql/install.sql</file>
+        </sql>
+    </install>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+
+    <files folder="site">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="site/language">
+        <language tag="en-GB">en-GB/com_jtsitemap.ini</language>
+        <language tag="tr-TR">tr-TR/com_jtsitemap.ini</language>
+    </languages>
+
+    <administration>
+        <menu link="option=com_jtsitemap" img="class:sitemap">COM_JTSITEMAP</menu>
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <filename>script.php</filename>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages folder="admin/language">
+            <language tag="en-GB">en-GB/com_jtsitemap.ini</language>
+            <language tag="en-GB">en-GB/com_jtsitemap.sys.ini</language>
+            <language tag="tr-TR">tr-TR/com_jtsitemap.ini</language>
+            <language tag="tr-TR">tr-TR/com_jtsitemap.sys.ini</language>
+        </languages>
+    </administration>
+
+    <media destination="com_jtsitemap" folder="media">
+        <folder>css</folder>
+    </media>
+</extension>

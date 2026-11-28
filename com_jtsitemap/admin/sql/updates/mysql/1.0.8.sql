@@ -1,0 +1,1 @@
+-- JT Sitemap 1.0.8: GitHub raw update server URLs and version bump.

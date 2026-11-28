@@ -1,0 +1,2 @@
+-- JT Sitemap 1.0.12: Joomla 6 installer script compatibility and Permissions tab support.
+-- No database schema changes.

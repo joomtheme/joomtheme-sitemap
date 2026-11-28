@@ -1,0 +1,1 @@
+-- No database changes for JT Sitemap 1.0.9.

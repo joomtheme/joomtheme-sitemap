@@ -1,0 +1,1 @@
+-- JT Sitemap 1.0.5 update: skip raw com_content fallback URLs and enrich duplicate menu URLs with lastmod.

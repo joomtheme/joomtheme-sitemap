@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension method="upgrade" type="plugin" group="system">
+    <name>System - JT Sitemap</name>
+    <author>JoomTheme</author>
+    <authorEmail>support@joomtheme.com</authorEmail>
+    <authorUrl>https://joomtheme.com</authorUrl>
+    <creationDate>2026-06-01</creationDate>
+    <version>1.0.12</version>
+    <description>PLG_SYSTEM_JTSITEMAP_XML_DESCRIPTION</description>
+    <copyright>(C) 2026 JoomTheme. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <changelogurl>https://raw.githubusercontent.com/joomtheme/joomtheme-sitemap/main/updates/changelog.xml</changelogurl>
+    <namespace path="src">JoomTheme\Plugin\System\JtSitemap</namespace>
+    <files>
+        <filename>LICENSE.txt</filename>
+        <folder plugin="jtsitemap">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_jtsitemap.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_jtsitemap.sys.ini</language>
+        <language tag="tr-TR">language/tr-TR/plg_system_jtsitemap.ini</language>
+        <language tag="tr-TR">language/tr-TR/plg_system_jtsitemap.sys.ini</language>
+    </languages>
+</extension>

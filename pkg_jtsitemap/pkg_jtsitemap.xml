@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" version="6.0" method="upgrade">
+    <name>JT Sitemap Package</name>
+    <author>JoomTheme</author>
+    <authorEmail>support@joomtheme.com</authorEmail>
+    <authorUrl>https://joomtheme.com</authorUrl>
+    <creationDate>2026-06-01</creationDate>
+    <packagename>jtsitemap</packagename>
+    <version>1.0.12</version>
+    <packager>JoomTheme</packager>
+    <packagerurl>https://joomtheme.com</packagerurl>
+    <copyright>(C) 2026 JoomTheme. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <description>PKG_JTSITEMAP_XML_DESCRIPTION</description>
+    <changelogurl>https://raw.githubusercontent.com/joomtheme/joomtheme-sitemap/main/updates/changelog.xml</changelogurl>
+    <updateservers>
+        <server type="extension" priority="1" name="JT Sitemap Updates">https://raw.githubusercontent.com/joomtheme/joomtheme-sitemap/main/updates/update.xml</server>
+    </updateservers>
+    <scriptfile>pkg_script.php</scriptfile>
+    <blockChildUninstall>true</blockChildUninstall>
+    <files folder="packages">
+        <file type="component" id="com_jtsitemap">com_jtsitemap.zip</file>
+        <file type="plugin" id="jtsitemap" group="system">plg_system_jtsitemap.zip</file>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/pkg_jtsitemap.sys.ini</language>
+        <language tag="en-GB">en-GB/jtsitemappackage.sys.ini</language>
+        <language tag="tr-TR">tr-TR/pkg_jtsitemap.sys.ini</language>
+        <language tag="tr-TR">tr-TR/jtsitemappackage.sys.ini</language>
+    </languages>
+</extension>

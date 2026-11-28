@@ -1,0 +1,2 @@
+-- JT Sitemap 1.0.11 maintenance release.
+-- No database schema changes.

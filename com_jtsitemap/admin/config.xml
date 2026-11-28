@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <inlinehelp button="show" />
+    <fieldset name="general" label="COM_JTSITEMAP_FIELDSET_GENERAL">
+        <field name="endpoint" type="text" default="sitemap.xml" label="COM_JTSITEMAP_FIELD_ENDPOINT_LABEL" description="COM_JTSITEMAP_FIELD_ENDPOINT_DESC" filter="string" />
+        <field name="language_mode" type="list" default="all" label="COM_JTSITEMAP_FIELD_LANGUAGE_MODE_LABEL" description="COM_JTSITEMAP_FIELD_LANGUAGE_MODE_DESC">
+            <option value="all">COM_JTSITEMAP_OPTION_LANGUAGE_ALL</option>
+            <option value="current">COM_JTSITEMAP_OPTION_LANGUAGE_CURRENT</option>
+        </field>
+        <field name="max_urls_per_file" type="number" default="50000" min="1" max="50000" label="COM_JTSITEMAP_FIELD_MAX_URLS_LABEL" description="COM_JTSITEMAP_FIELD_MAX_URLS_DESC" filter="integer" />
+        <field name="default_changefreq" type="list" default="weekly" label="COM_JTSITEMAP_FIELD_CHANGEFREQ_LABEL" description="COM_JTSITEMAP_FIELD_CHANGEFREQ_DESC">
+            <option value="always">COM_JTSITEMAP_OPTION_ALWAYS</option>
+            <option value="hourly">COM_JTSITEMAP_OPTION_HOURLY</option>
+            <option value="daily">COM_JTSITEMAP_OPTION_DAILY</option>
+            <option value="weekly">COM_JTSITEMAP_OPTION_WEEKLY</option>
+            <option value="monthly">COM_JTSITEMAP_OPTION_MONTHLY</option>
+            <option value="yearly">COM_JTSITEMAP_OPTION_YEARLY</option>
+            <option value="never">COM_JTSITEMAP_OPTION_NEVER</option>
+        </field>
+        <field name="debug_comments" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_JTSITEMAP_FIELD_DEBUG_LABEL" description="COM_JTSITEMAP_FIELD_DEBUG_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="sources" label="COM_JTSITEMAP_FIELDSET_SOURCES">
+        <field name="include_home" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_JTSITEMAP_FIELD_INCLUDE_HOME_LABEL" description="COM_JTSITEMAP_FIELD_INCLUDE_HOME_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="include_menu" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_JTSITEMAP_FIELD_INCLUDE_MENU_LABEL" description="COM_JTSITEMAP_FIELD_INCLUDE_MENU_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="include_articles" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_JTSITEMAP_FIELD_INCLUDE_ARTICLES_LABEL" description="COM_JTSITEMAP_FIELD_INCLUDE_ARTICLES_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="include_categories" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_JTSITEMAP_FIELD_INCLUDE_CATEGORIES_LABEL" description="COM_JTSITEMAP_FIELD_INCLUDE_CATEGORIES_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="include_tags" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="COM_JTSITEMAP_FIELD_INCLUDE_TAGS_LABEL" description="COM_JTSITEMAP_FIELD_INCLUDE_TAGS_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="priorities" label="COM_JTSITEMAP_FIELDSET_PRIORITIES">
+        <field name="smart_priority" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_JTSITEMAP_FIELD_SMART_PRIORITY_LABEL" description="COM_JTSITEMAP_FIELD_SMART_PRIORITY_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="priority_home" type="number" default="1.0" step="0.1" min="0.0" max="1.0" label="COM_JTSITEMAP_FIELD_PRIORITY_HOME_LABEL" filter="float" />
+        <field name="priority_menu" type="number" default="0.8" step="0.1" min="0.0" max="1.0" label="COM_JTSITEMAP_FIELD_PRIORITY_MENU_LABEL" filter="float" />
+        <field name="priority_article" type="number" default="0.7" step="0.1" min="0.0" max="1.0" label="COM_JTSITEMAP_FIELD_PRIORITY_ARTICLE_LABEL" filter="float" />
+        <field name="priority_category" type="number" default="0.6" step="0.1" min="0.0" max="1.0" label="COM_JTSITEMAP_FIELD_PRIORITY_CATEGORY_LABEL" filter="float" />
+        <field name="priority_tag" type="number" default="0.5" step="0.1" min="0.0" max="1.0" label="COM_JTSITEMAP_FIELD_PRIORITY_TAG_LABEL" filter="float" />
+    </fieldset>
+
+    <fieldset name="filters" label="COM_JTSITEMAP_FIELDSET_FILTERS">
+        <field name="default_exclusions" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="COM_JTSITEMAP_FIELD_DEFAULT_EXCLUSIONS_LABEL" description="COM_JTSITEMAP_FIELD_DEFAULT_EXCLUSIONS_DESC">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="exclude_patterns" type="textarea" rows="8" label="COM_JTSITEMAP_FIELD_EXCLUDE_PATTERNS_LABEL" description="COM_JTSITEMAP_FIELD_EXCLUDE_PATTERNS_DESC" filter="raw" />
+        <field name="custom_urls" type="textarea" rows="8" label="COM_JTSITEMAP_FIELD_CUSTOM_URLS_LABEL" description="COM_JTSITEMAP_FIELD_CUSTOM_URLS_DESC" filter="raw" />
+    </fieldset>
+
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
+        <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" component="com_jtsitemap" section="component" filter="rules" validate="rules" />
+    </fieldset>
+</config>

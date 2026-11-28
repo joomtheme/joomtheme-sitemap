@@ -43,10 +43,10 @@ Install the package ZIP, not the individual component or plugin ZIP, unless you 
 
 ## Installation
 
-1. Download the latest package ZIP.
+1. Download [JT Sitemap 1.0.13](https://github.com/joomtheme/joomtheme-sitemap/releases/download/v1.0.13/pkg_jtsitemap_1.0.13.zip).
 2. Go to Joomla Administrator.
 3. Open System → Install → Extensions.
-4. Upload and install `pkg_jtsitemap_1.0.12.zip`.
+4. Upload and install `pkg_jtsitemap_1.0.13.zip`.
 5. Go to Components → JT Sitemap.
 6. Click Rebuild Sitemap.
 7. Open your sitemap URL:
@@ -177,9 +177,19 @@ Changelog URL:
 
 Download URL:
 
-    https://github.com/joomtheme/joomtheme-sitemap/releases/download/v1.0.12/pkg_jtsitemap_1.0.12.zip
+    https://github.com/joomtheme/joomtheme-sitemap/releases/download/v1.0.13/pkg_jtsitemap_1.0.13.zip
 
 ## Changelog
+
+### 1.0.13
+
+- Restored missing public articles and categories in the administrator rebuild and dynamic sitemap. ([#1](https://github.com/joomtheme/joomtheme-sitemap/issues/1))
+- Used Joomla’s site router for article and category URLs so they respect SEF settings, menu aliases and the canonical home page URL. ([#2](https://github.com/joomtheme/joomtheme-sitemap/issues/2))
+- Fixed a 404 on the dynamic sitemap endpoint when no generated sitemap file exists.
+
+Tested on Joomla 6.2.1, PHP 8.3 and MariaDB 11.4, including an upgrade from 1.0.12. After upgrading, click **Rebuild Sitemap** to refresh the generated files and cache.
+
+Thanks to [@TLWebdesign](https://github.com/TLWebdesign) for reporting the SEF URL issue, sharing a patch and testing it on Joomla 6.2.1.
 
 ### 1.0.12
 
@@ -234,12 +244,11 @@ Clone the repository:
     git clone https://github.com/joomtheme/joomtheme-sitemap.git
     cd joomtheme-sitemap
 
-Tag a release:
+Build the installable ZIP from the component, plugin and package sources:
 
-    git add .
-    git commit -m "Release 1.0.12"
-    git tag v1.0.12
-    git push origin main --tags
+    python3 scripts/build-package.py
+
+The script writes the ZIP to `releases/`.
 
 ## Repository
 
@@ -260,4 +269,4 @@ https://joomtheme.com
 
 GNU General Public License version 2 or later.
 
-See LICENSE.txt for details.
+See [LICENSE](LICENSE) for details.

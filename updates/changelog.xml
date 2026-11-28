@@ -3,6 +3,40 @@
     <changelog>
         <element>pkg_jtsitemap</element>
         <type>package</type>
+        <version>1.0.13</version>
+        <fix>
+            <item>Restored missing public articles and categories in administrator builds and dynamic sitemaps.</item>
+            <item>Article and category URLs now follow Joomla SEF settings and menu routing.</item>
+            <item>Fixed a 404 on the dynamic sitemap endpoint when no generated sitemap file exists.</item>
+        </fix>
+        <note>
+            <item>Tested on Joomla 6.2.1, PHP 8.3 and MariaDB 11.4, including an upgrade from 1.0.12.</item>
+            <item>After upgrading, open the JT Sitemap dashboard and rebuild the sitemap.</item>
+            <item>Thanks to TLWebdesign for reporting, patching and testing the SEF URL issue.</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>com_jtsitemap</element>
+        <type>component</type>
+        <version>1.0.13</version>
+        <fix>
+            <item>Restored missing public articles and categories when rebuilding the sitemap.</item>
+            <item>Generated article and category URLs using the Joomla site router.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>jtsitemap</element>
+        <type>plugin</type>
+        <version>1.0.13</version>
+        <fix>
+            <item>Restored missing public articles and categories in uncached dynamic sitemaps.</item>
+            <item>Generated article and category URLs using the Joomla site router.</item>
+            <item>Served the dynamic sitemap before Joomla routing could reject the request.</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>pkg_jtsitemap</element>
+        <type>package</type>
         <version>1.0.12</version>
         <fix>
             <item>Fixed JED-ready visible extension naming across package, component and system plugin manifests.</item>

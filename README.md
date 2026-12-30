@@ -43,10 +43,10 @@ Install the package ZIP, not the individual component or plugin ZIP, unless you 
 
 ## Installation
 
-1. Download [JT Sitemap 1.0.13](https://github.com/joomtheme/joomtheme-sitemap/releases/download/v1.0.13/pkg_jtsitemap_1.0.13.zip).
+1. Download [JT Sitemap 1.0.14](https://github.com/joomtheme/joomtheme-sitemap/releases/download/v1.0.14/pkg_jtsitemap_1.0.14.zip).
 2. Go to Joomla Administrator.
 3. Open System → Install → Extensions.
-4. Upload and install `pkg_jtsitemap_1.0.13.zip`.
+4. Upload and install `pkg_jtsitemap_1.0.14.zip`.
 5. Go to Components → JT Sitemap.
 6. Click Rebuild Sitemap.
 7. Open your sitemap URL:
@@ -177,9 +177,17 @@ Changelog URL:
 
 Download URL:
 
-    https://github.com/joomtheme/joomtheme-sitemap/releases/download/v1.0.13/pkg_jtsitemap_1.0.13.zip
+    https://github.com/joomtheme/joomtheme-sitemap/releases/download/v1.0.14/pkg_jtsitemap_1.0.14.zip
 
 ## Changelog
+
+### 1.0.14
+
+- Fixed [#3](https://github.com/joomtheme/joomtheme-sitemap/issues/3) in both the dynamic sitemap and administrator rebuild. URL menu items now contribute only absolute HTTP(S) links on the same site. Anchors, relative paths, email and phone links no longer generate nonexistent pages from menu aliases.
+
+After upgrading, click **Rebuild Sitemap** to refresh generated files and cached URLs.
+
+Thanks to [@TLWebdesign](https://github.com/TLWebdesign) for reproducing the issue, identifying the cause in both code paths and suggesting the fix.
 
 ### 1.0.13
 

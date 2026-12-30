@@ -237,12 +237,17 @@ final class JtSitemap extends CMSPlugin implements SubscriberInterface
         $db->setQuery($query);
 
         foreach ($db->loadObjectList() ?: [] as $item) {
-            $route = ((int) $item->home === 1) ? '/' : (string) ($item->path ?? '');
-
-            if ($item->type === 'url' && is_string($item->link) && preg_match('#^https?://#i', $item->link)) {
-                $route = $item->link;
-            } elseif ($route === '') {
-                $route = 'index.php?Itemid=' . (int) $item->id;
+            // URL items point to a target and have no routable menu path of their own.
+            if ($item->type === 'url') {
+                $route = trim((string) ($item->link ?? ''));
+                if (!preg_match('#^https?://#i', $route) || !parse_url($route, PHP_URL_HOST)) {
+                    continue;
+                }
+            } else {
+                $route = ((int) $item->home === 1) ? '/' : (string) ($item->path ?? '');
+                if ($route === '') {
+                    $route = 'index.php?Itemid=' . (int) $item->id;
+                }
             }
 
             $this->addUrl(

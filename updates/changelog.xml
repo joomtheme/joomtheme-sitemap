@@ -3,6 +3,18 @@
     <changelog>
         <element>pkg_jtsitemap</element>
         <type>package</type>
+        <version>1.0.14</version>
+        <fix>
+            <item>Fixed 404s in dynamic and rebuilt sitemaps by skipping URL menu items without an absolute HTTP(S) target on the same site.</item>
+        </fix>
+        <note>
+            <item>After upgrading, click Rebuild Sitemap to refresh generated files and cached URLs.</item>
+            <item>Thanks to @TLWebdesign for the detailed report and suggested fix in issue #3.</item>
+        </note>
+    </changelog>
+    <changelog>
+        <element>pkg_jtsitemap</element>
+        <type>package</type>
         <version>1.0.13</version>
         <fix>
             <item>Restored missing public articles and categories in administrator builds and dynamic sitemaps.</item>

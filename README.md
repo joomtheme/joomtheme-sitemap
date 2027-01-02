@@ -1,4 +1,23 @@
-# JT Sitemap
+# JT Sitemap — Legacy 1.x repository
+
+> [!IMPORTANT]
+> **JT Sitemap has moved to [JoomTheme-Extensions/JTSitemap](https://github.com/JoomTheme-Extensions/JTSitemap).**
+> This repository preserves the 1.x releases and the update feed for existing installations.
+> Please use the [new releases page](https://github.com/JoomTheme-Extensions/JTSitemap/releases) for downloads and the [new issue tracker](https://github.com/JoomTheme-Extensions/JTSitemap/issues) for support.
+
+## Upgrading from JT Sitemap 1.x
+
+[JT Sitemap 2.0.0](https://github.com/JoomTheme-Extensions/JTSitemap/releases/tag/v2.0.0) requires **Joomla 6.2.2 or later in the 6.x series**, **PHP 8.3 or later** and **MySQL or MariaDB**. If your site does not meet these requirements, upgrade your environment before installing 2.0.0.
+
+1. Back up your site and database. Keep JT Sitemap installed.
+2. In Joomla, open **System → Update → Extensions** and check for updates. If the update does not appear, download the [2.0.0 installation package](https://github.com/JoomTheme-Extensions/JTSitemap/releases/download/v2.0.0/pkg_jtsitemap_2.0.0.zip) and install it over your existing version under **System → Install → Extensions**.
+3. Open **Components → JT Sitemap**, review your settings and click **Rebuild Sitemap**. Approve migration of an existing file only if it belongs to your previous JT Sitemap installation.
+4. Click **Open sitemap** and check the public URLs.
+
+The 2.0.0 package includes the new update server address. Keep the existing update site enabled until the upgrade is complete.
+
+<details>
+<summary>Historical 1.x documentation and release notes</summary>
 
 A lightweight XML sitemap package for Joomla 6.1+ by JoomTheme.
 
@@ -278,3 +297,5 @@ https://joomtheme.com
 GNU General Public License version 2 or later.
 
 See [LICENSE](LICENSE) for details.
+
+</details>
